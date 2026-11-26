@@ -1,0 +1,44 @@
+Webull OpenAPI Go SDK
+Copyright 2024 Webull
+
+This product includes software developed at Webull.
+
+---
+
+Third-party dependencies:
+
+1. github.com/eclipse/paho.mqtt.golang (v1.5.1)
+   - License: Eclipse Public License 2.0 / Eclipse Distribution License 1.0
+   - Copyright (c) 2013 IBM Corp.
+
+2. google.golang.org/grpc (v1.83.1)
+   - License: Apache License 2.0
+   - Copyright 2014-2023 gRPC authors
+
+3. google.golang.org/protobuf (v1.36.11)
+   - License: BSD 3-Clause License
+   - Copyright (c) 2008 The Go Authors. All rights reserved.
+
+4. github.com/gorilla/websocket (v1.5.3)
+   - License: BSD 2-Clause License
+   - Copyright (c) 2013 The Gorilla WebSocket Authors
+
+5. golang.org/x/net (v0.60.0)
+   - License: BSD 3-Clause License
+   - Copyright (c) 2009 The Go Authors
+
+6. golang.org/x/sync (v0.23.0)
+   - License: BSD 3-Clause License
+   - Copyright (c) 2009 The Go Authors
+
+7. golang.org/x/sys (v0.48.0)
+   - License: BSD 3-Clause License
+   - Copyright (c) 2009 The Go Authors
+
+8. golang.org/x/text (v0.42.0)
+   - License: BSD 3-Clause License
+   - Copyright (c) 2009 The Go Authors
+
+9. google.golang.org/genproto/googleapis/rpc (v0.0.0-20260526163538-3dc84a4a5aaa)
+   - License: Apache License 2.0
+   - Copyright 2015-2023 gRPC authors / Google LLC
