@@ -52,9 +52,6 @@ func TestTokenCalls_NilAndValidation(t *testing.T) {
 	if _, err := svc.CheckToken(ctx, &CheckTokenRequest{}); !errors.As(err, &ve) || ve.Field != "token" {
 		t.Errorf("CheckToken(empty) = %v", err)
 	}
-	if _, err := svc.RefreshToken(ctx, &RefreshTokenRequest{}); !errors.As(err, &ve) || ve.Field != "token" {
-		t.Errorf("RefreshToken(empty) = %v", err)
-	}
 }
 
 func TestCreateToken_Sends(t *testing.T) {

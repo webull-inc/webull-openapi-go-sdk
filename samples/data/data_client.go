@@ -67,24 +67,11 @@ func main() {
 	// 1. Instruments
 	// ------------------------------------------------------------------
 	stockCategory, stockSymbols := webull.CategoryUSStock, "AAPL,TSLA"
-	var instrumentID string
 	run("ListStockInstruments", func() (any, error) {
-		resp, err := instrSvc.ListStockInstruments(ctx, instrument.StockInstrumentsRequest{
+		return instrSvc.ListStockInstruments(ctx, instrument.StockInstrumentsRequest{
 			Category: stockCategory,
 			Symbols:  stockSymbols,
 		})
-		if err == nil && len(resp.Data) > 0 {
-			instrumentID = resp.Data[0].InstrumentID
-		}
-		return resp, err
-	})
-
-	// Detail by instrument ID (ID comes from the list above).
-	run("GetTradeInstrumentDetail", func() (any, error) {
-		if instrumentID == "" {
-			return "no instrument_id available, skipped", nil
-		}
-		return instrSvc.GetTradeInstrumentDetail(ctx, instrumentID)
 	})
 
 	if region == webull.RegionUS {
@@ -195,27 +182,6 @@ func main() {
 				Symbol:              usStock,
 				Category:            webull.CategoryUSStock,
 				ImbalanceActionType: "PRE_OPEN",
-			})
-		})
-	}
-
-	// EOD bars and corporate actions (JP region only, by instrument ID).
-	if region == webull.RegionJP {
-		run("GetEodBar", func() (any, error) {
-			if instrumentID == "" {
-				return "no instrument_id available, skipped", nil
-			}
-			return quotesSvc.GetEodBar(ctx, quotes.EodBarRequest{
-				InstrumentIDs: instrumentID,
-				Count:         5,
-			})
-		})
-		run("GetCorpAction", func() (any, error) {
-			if instrumentID == "" {
-				return "no instrument_id available, skipped", nil
-			}
-			return quotesSvc.GetCorpAction(ctx, quotes.CorpActionRequest{
-				InstrumentIDs: instrumentID,
 			})
 		})
 	}

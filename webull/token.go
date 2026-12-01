@@ -44,14 +44,9 @@ type checkTokenRequest struct {
 	Token string `json:"token"`
 }
 
-// refreshTokenRequest is the body for POST /auth/tokens/refresh.
-type refreshTokenRequest struct {
-	Token string `json:"token"`
-}
-
 // TokenManager handles the 2FA token lifecycle: check whether 2FA is enabled,
 // load the locally saved token, create a token (re-using the saved one),
-// refresh it if it has expired, poll until it is verified, and persist it.
+// poll until it is verified, and persist it.
 // It is safe for concurrent use.
 type TokenManager struct {
 	client       *Client
@@ -130,20 +125,6 @@ func (tm *TokenManager) Init(ctx context.Context) error {
 		return nil
 	}
 
-	if info.Status == tokenStatusExpired {
-		info, err = tm.refreshToken(ctx, info.Token)
-		if err != nil {
-			tm.logger.ErrorErr("Failed to refresh token", err)
-			return fmt.Errorf("refreshing token: %w", err)
-		}
-		if info.Status == tokenStatusNormal {
-			tm.setToken(info.Token)
-			tm.saveToFile(info)
-			tm.logger.Info("Token refreshed successfully", "status", info.Status)
-			return nil
-		}
-	}
-
 	// Poll until NORMAL or timeout.
 	info, err = tm.pollToken(ctx, info.Token)
 	if err != nil {
@@ -184,16 +165,6 @@ func (tm *TokenManager) checkToken(ctx context.Context, token string) (*TokenInf
 	req := checkTokenRequest{Token: token}
 	var info TokenInfo
 	err := tm.client.DoPost(ctx, ModuleAPI, "/auth/tokens/check", req, &info)
-	if err != nil {
-		return nil, err
-	}
-	return &info, nil
-}
-
-func (tm *TokenManager) refreshToken(ctx context.Context, token string) (*TokenInfo, error) {
-	req := refreshTokenRequest{Token: token}
-	var info TokenInfo
-	err := tm.client.DoPost(ctx, ModuleAPI, "/auth/tokens/refresh", req, &info)
 	if err != nil {
 		return nil, err
 	}

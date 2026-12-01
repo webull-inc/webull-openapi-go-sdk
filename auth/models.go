@@ -21,8 +21,3 @@ type CreateTokenRequest struct {
 type CheckTokenRequest struct {
 	Token string `json:"token"`
 }
-
-// RefreshTokenRequest is the request body for refreshing an expired token.
-type RefreshTokenRequest struct {
-	Token string `json:"token"`
-}

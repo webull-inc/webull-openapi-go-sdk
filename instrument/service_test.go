@@ -84,17 +84,6 @@ func TestGetFuturesProductClasses_RequiresCategory(t *testing.T) {
 	}
 }
 
-func TestGetTradeInstrumentDetail_Validation(t *testing.T) {
-	svc := newTestService(t, webull.RegionUS, func(http.ResponseWriter, *http.Request) {
-		t.Error("request must not be sent without an instrument id")
-	})
-	_, err := svc.GetTradeInstrumentDetail(context.Background(), "")
-	var ve *webull.ValidationError
-	if !errors.As(err, &ve) || ve.Field != "instrument_id" {
-		t.Fatalf("error = %v, want ValidationError on instrument_id", err)
-	}
-}
-
 func TestGetFuturesInstruments_PropagatesAPIError(t *testing.T) {
 	svc := newTestService(t, webull.RegionUS, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusBadRequest)

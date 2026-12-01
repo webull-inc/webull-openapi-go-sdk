@@ -8,9 +8,8 @@ import (
 
 // CancelOrderRequest is the request body for CancelOrder.
 type CancelOrderRequest struct {
-	AccountID          string `json:"account_id"`
-	ClientOrderID      string `json:"client_order_id"`
-	ClientComboOrderID string `json:"client_combo_order_id,omitempty"`
+	AccountID     string `json:"account_id"`
+	ClientOrderID string `json:"client_order_id"`
 }
 
 // CancelOrder cancels an existing order.

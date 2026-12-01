@@ -567,9 +567,6 @@ markets, err := svc.ListEventInstruments(ctx, instrument.EventMarketsRequest{
 contracts, err := svc.ListOptionContracts(ctx, instrument.OptionContractsRequest{
     UnderlyingSymbols: "AAPL",
 })
-
-// Trade-side instrument detail
-inst, err := svc.GetTradeInstrumentDetail(ctx, instrumentID)
 ```
 
 ---

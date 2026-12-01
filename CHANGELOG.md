@@ -42,7 +42,7 @@ Initial release of the Webull OpenAPI Go SDK.
 
 ### Market Data APIs
 
-- Stock: historical bars, batch bars, snapshots, depth quotes, ticks, footprint, NOII (US only), EOD bars and corporate actions (JP only).
+- Stock: historical bars, batch bars, snapshots, depth quotes, ticks, footprint and NOII (US only).
 - Crypto: historical bars and snapshots.
 - Futures: historical bars, snapshots, depth, ticks and footprint.
 - Event contracts: snapshots, depth, ticks and historical bars.

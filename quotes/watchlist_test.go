@@ -95,14 +95,3 @@ func TestFundamentals_SendsCategory(t *testing.T) {
 		t.Fatalf("GetCapitalFlow: %v", err)
 	}
 }
-
-func newTestQuotesServiceRegion(t *testing.T, region webull.Region, handler http.HandlerFunc) *Service {
-	t.Helper()
-	srv := httptest.NewTLSServer(handler)
-	t.Cleanup(srv.Close)
-	c := webull.NewClient("key", "secret", region,
-		webull.WithHTTPClient(srv.Client()),
-		webull.WithEndpoint(webull.ModuleAPI, strings.TrimPrefix(srv.URL, "https://")),
-	)
-	return NewService(c)
-}

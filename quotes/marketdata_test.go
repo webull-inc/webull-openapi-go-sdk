@@ -112,15 +112,6 @@ func TestEventMarketData(t *testing.T) {
 	}
 }
 
-func TestEodBar_ValidationOnly(t *testing.T) {
-	// Region support is documented only (the SDK does not enforce it):
-	// a JP-only note is on the method; requests go through.
-	svc := newTestQuotesServiceRegion(t, webull.RegionUS, okHandler(t, "/market-data/eod-bars", `[]`))
-	if _, err := svc.GetEodBar(context.Background(), EodBarRequest{InstrumentIDs: "1"}); err != nil {
-		t.Fatalf("GetEodBar err = %v", err)
-	}
-}
-
 func TestScreener_HappyPath(t *testing.T) {
 	svc := newTestQuotesService(t, okHandler(t, "/market-data/screeners/gainers-losers/list", `[{"symbol":"AAPL"}]`))
 	stocks, err := svc.ListGainersLosers(context.Background(), GainersLosersRequest{Category: webull.CategoryUSStock, Direction: "DESC"})

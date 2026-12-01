@@ -370,17 +370,15 @@ does not check the region itself (see [Error Handling](#error-handling)).
 - Batch place order (US only)
 - Get order detail, order history and open orders
 - Get order executions (HK only)
-- Get trade calendar
 
 ### Instrument APIs
 - Stock, crypto, futures and option contract instruments
 - Futures products and product classes
 - Event contract categories, series, events and markets
-- Trade instrument detail
 
 ### Market Data APIs
 - Stocks: bars (including batch), snapshots, depth quotes, ticks, footprint
-- Stock NOII (US only), EOD bars and corporate actions (JP only)
+- Stock NOII (US only)
 - Crypto: bars and snapshots
 - Futures: bars, snapshots, depth, ticks and footprint
 - Options: bars, snapshots and ticks

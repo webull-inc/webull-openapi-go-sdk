@@ -54,22 +54,3 @@ func (s *Service) CheckToken(ctx context.Context, req *CheckTokenRequest) (*Toke
 	}
 	return &info, nil
 }
-
-// RefreshToken refreshes an expired 2FA token.
-//
-// API: POST /auth/tokens/refresh (v3)
-// Supported regions: US, HK, JP
-func (s *Service) RefreshToken(ctx context.Context, req *RefreshTokenRequest) (*TokenInfo, error) {
-	if req == nil {
-		return nil, &webull.ValidationError{Field: "request", Message: "required"}
-	}
-	if req.Token == "" {
-		return nil, &webull.ValidationError{Field: "token", Message: "required"}
-	}
-	var info TokenInfo
-	err := s.client.DoPost(ctx, webull.ModuleAPI, "/auth/tokens/refresh", req, &info)
-	if err != nil {
-		return nil, err
-	}
-	return &info, nil
-}
