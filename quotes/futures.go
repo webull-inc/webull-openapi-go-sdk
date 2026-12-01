@@ -56,7 +56,7 @@ func (s *Service) GetFuturesBars(ctx context.Context, req FuturesBarsRequest) ([
 		query["end_time"] = fmt.Sprintf("%d", req.EndTime)
 	}
 	var bars []NBar
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/futures/bars/list", query, &bars)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/futures/bars/list", query, &bars)
 	if err != nil {
 		return nil, err
 	}
@@ -89,7 +89,7 @@ func (s *Service) GetFuturesSnapshots(ctx context.Context, req FuturesSnapshotRe
 		"category": string(req.Category),
 	}
 	var snapshots []Snapshot
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/futures/snapshots/list", query, &snapshots)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/futures/snapshots/list", query, &snapshots)
 	if err != nil {
 		return nil, err
 	}
@@ -126,7 +126,7 @@ func (s *Service) GetFuturesDepth(ctx context.Context, req FuturesDepthRequest) 
 		query["depth"] = fmt.Sprintf("%d", req.Depth)
 	}
 	var quote Quote
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/futures/depths/list", query, &quote)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/futures/depths/list", query, &quote)
 	if err != nil {
 		return nil, err
 	}
@@ -163,7 +163,7 @@ func (s *Service) GetFuturesTicks(ctx context.Context, req FuturesTickRequest) (
 		query["count"] = fmt.Sprintf("%d", req.Count)
 	}
 	var tick Tick
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/futures/ticks/list", query, &tick)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/futures/ticks/list", query, &tick)
 	if err != nil {
 		return nil, err
 	}
@@ -213,7 +213,7 @@ func (s *Service) GetFuturesFootprint(ctx context.Context, req FuturesFootprintR
 		query["trading_sessions"] = req.TradingSessions
 	}
 	var footprints []Footprint
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/futures/footprints/list", query, &footprints)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/futures/footprints/list", query, &footprints)
 	if err != nil {
 		return nil, err
 	}

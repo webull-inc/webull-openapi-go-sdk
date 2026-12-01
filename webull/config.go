@@ -23,14 +23,12 @@ const (
 type ApiModule string
 
 const (
-	// ModuleAPI is the trading API: authentication and 2FA tokens, accounts,
-	// assets, orders, activities, /trade/* (trade calendar, trade instrument)
-	// and the streaming subscribe/unsubscribe calls.
+	// ModuleAPI is the HTTP API: authentication and 2FA tokens, accounts,
+	// assets, orders, activities, market data queries (packages quotes and
+	// instrument) and the streaming subscribe/unsubscribe calls.
 	ModuleAPI ApiModule = "api"
-	// ModuleQuotes is the market data API: the HTTP queries of package quotes
-	// (/market-data/* and /instrument/corp-action), instrument lookups under
-	// /trading/instruments/* (package instrument) and the MQTT broker (package
-	// streaming). The streaming subscribe/unsubscribe calls use ModuleAPI.
+	// ModuleQuotes is the market data MQTT broker (package streaming). Market
+	// data HTTP queries (packages quotes and instrument) use ModuleAPI.
 	ModuleQuotes ApiModule = "quotes"
 	// ModuleEvents is the trade-event push gateway (gRPC and SSE, package events).
 	ModuleEvents ApiModule = "events"

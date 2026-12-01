@@ -41,7 +41,7 @@ func (s *Service) GetWatchlistInstruments(ctx context.Context, watchlistID strin
 		"watchlist_id": watchlistID,
 	}
 	var resp WatchlistInstrumentsResponse
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/watchlists/instruments/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/watchlists/instruments/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -69,7 +69,7 @@ func (s *Service) AddWatchlistInstruments(ctx context.Context, watchlistID strin
 		Instruments: instruments,
 	}
 	var result *bool
-	if err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/watchlists/instruments/add", req, &result); err != nil {
+	if err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/watchlists/instruments/add", req, &result); err != nil {
 		return err
 	}
 	return checkApplied("/market-data/watchlists/instruments/add", result)
@@ -90,7 +90,7 @@ func (s *Service) RemoveWatchlistInstruments(ctx context.Context, watchlistID st
 		Instruments: instruments,
 	}
 	var result *bool
-	if err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/watchlists/instruments/remove", req, &result); err != nil {
+	if err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/watchlists/instruments/remove", req, &result); err != nil {
 		return err
 	}
 	return checkApplied("/market-data/watchlists/instruments/remove", result)
@@ -111,7 +111,7 @@ func (s *Service) UpdateWatchlistInstruments(ctx context.Context, watchlistID st
 		Instruments: instruments,
 	}
 	var result *bool
-	if err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/watchlists/instruments/update", req, &result); err != nil {
+	if err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/watchlists/instruments/update", req, &result); err != nil {
 		return err
 	}
 	return checkApplied("/market-data/watchlists/instruments/update", result)

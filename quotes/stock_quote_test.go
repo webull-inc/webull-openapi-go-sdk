@@ -60,7 +60,7 @@ func TestGetStockSnapshots_BuildsQuery(t *testing.T) {
 
 	c := webull.NewClient("key", "secret", webull.RegionUS,
 		webull.WithHTTPClient(srv.Client()),
-		webull.WithEndpoint(webull.ModuleQuotes, strings.TrimPrefix(srv.URL, "https://")),
+		webull.WithEndpoint(webull.ModuleAPI, strings.TrimPrefix(srv.URL, "https://")),
 	)
 	snaps, err := NewService(c).GetStockSnapshots(context.Background(), StockSnapshotRequest{
 		Symbols:            "AAPL,TSLA",

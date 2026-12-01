@@ -51,7 +51,7 @@ func (s *Service) GetEodBar(ctx context.Context, req EodBarRequest) ([]EodBar, e
 	query["count"] = fmt.Sprintf("%d", count)
 
 	var bars []EodBar
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/eod-bars", query, &bars)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/eod-bars", query, &bars)
 	if err != nil {
 		return nil, err
 	}

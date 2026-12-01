@@ -41,7 +41,7 @@ func (s *Service) GetEventEvents(ctx context.Context, req EventEventsRequest) ([
 		query["status"] = req.Status
 	}
 	var events []EventEvent
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/event-contracts/events/list", query, &events)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/event-contracts/events/list", query, &events)
 	if err != nil {
 		return nil, err
 	}

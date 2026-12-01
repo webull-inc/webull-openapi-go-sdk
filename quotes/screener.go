@@ -60,7 +60,7 @@ func (s *Service) ListGainersLosers(ctx context.Context, req GainersLosersReques
 		query["direction"] = req.Direction
 	}
 	var resp []ScreenerStock
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/screeners/gainers-losers/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/screeners/gainers-losers/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -93,7 +93,7 @@ func (s *Service) ListMostActive(ctx context.Context, req MostActiveRequest) ([]
 		query["direction"] = req.Direction
 	}
 	var resp []ScreenerStock
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/screeners/top-actives/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/screeners/top-actives/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -122,7 +122,7 @@ func (s *Service) ListHighDividend(ctx context.Context, req HighDividendRequest)
 		query["direction"] = req.Direction
 	}
 	var resp []ScreenerStock
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/screeners/high-dividend-ranks/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/screeners/high-dividend-ranks/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -155,7 +155,7 @@ func (s *Service) List52WeekHighLow(ctx context.Context, req Week52HighLowReques
 		query["direction"] = req.Direction
 	}
 	var resp []ScreenerStock
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/screeners/week52-high-low/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/screeners/week52-high-low/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -203,7 +203,7 @@ func (s *Service) ListMarketSectors(ctx context.Context, req MarketSectorsReques
 	webull.ApplyPaginationKey(query, req.PaginationKey)
 
 	var resp webull.PaginatedResult[MarketSector]
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/screeners/market-sectors/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/screeners/market-sectors/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -245,7 +245,7 @@ func (s *Service) ListMarketSectorsDetail(ctx context.Context, req MarketSectors
 	webull.ApplyPaginationKey(query, req.PaginationKey)
 
 	var resp webull.PaginatedResult[ScreenerStock]
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/screeners/market-sectors/get", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/screeners/market-sectors/get", query, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -269,7 +269,7 @@ func (s *Service) GetFearAndGreedIndex(ctx context.Context, category webull.Cate
 		query["category"] = string(category)
 	}
 	var resp FearGreedIndex
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/screeners/fear-greed-indexes/get", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/screeners/fear-greed-indexes/get", query, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -317,7 +317,7 @@ func (s *Service) GetStockUnusualActivities(ctx context.Context, req UnusualActi
 		query["extended_hours_required"] = "true"
 	}
 	var resp []UnusualActivity
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/screeners/unusual-activities/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/screeners/unusual-activities/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}

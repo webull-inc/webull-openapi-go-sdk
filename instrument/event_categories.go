@@ -20,7 +20,7 @@ type EventCategory struct {
 // Supported regions: US
 func (s *Service) GetEventCategories(ctx context.Context) ([]EventCategory, error) {
 	var categories []EventCategory
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/event-contracts/categories/list", nil, &categories)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/event-contracts/categories/list", nil, &categories)
 	if err != nil {
 		return nil, err
 	}

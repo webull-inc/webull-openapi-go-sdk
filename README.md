@@ -338,8 +338,8 @@ override the host of each module you need:
 
 | Module | Default host (US) | Used by |
 |--------|-------------------|---------|
-| `ModuleAPI` | `api.webull.com` | Authentication / 2FA token, accounts, assets, orders, activities, `/trade/*`, streaming subscribe/unsubscribe |
-| `ModuleQuotes` | `data-api.webull.com` | All market data HTTP queries (`quotes`), instrument lookups (`instrument`, except `GetTradeInstrumentDetail`), MQTT broker (`streaming`) |
+| `ModuleAPI` | `api.webull.com` | All HTTP API calls: authentication / 2FA token, accounts, assets, orders, activities, market data queries (`quotes`, `instrument`), streaming subscribe/unsubscribe |
+| `ModuleQuotes` | `data-api.webull.com` | MQTT market data broker (`streaming`) |
 | `ModuleEvents` | `events-api.webull.com` | Trade-event push over gRPC and SSE (`events`) |
 
 The modules are independent: overriding one does not change the others.

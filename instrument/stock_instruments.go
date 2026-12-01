@@ -59,7 +59,7 @@ func (s *Service) ListStockInstruments(ctx context.Context, req StockInstruments
 	webull.ApplyPaginationKey(query, req.PaginationKey)
 
 	var resp webull.PaginatedResult[StockInstrumentDetail]
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/stocks/profiles/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/stocks/profiles/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}

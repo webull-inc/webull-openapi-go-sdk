@@ -1,37 +1,52 @@
 name: CI
-
 on:
   push:
     branches: [ main, develop ]
   pull_request:
     branches: [ main ]
-
+  # Only the security job runs on a schedule; see its `if` condition below.
+  # 03:17 UTC daily, off the top of the hour to avoid the scheduling queue.
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
 permissions:
   contents: read
-
-env:
-  # Keep in sync with the `go` directive in go.mod.
-  GO_VERSION: '1.26'
-
+# Superseded runs of the same branch or pull request are pointless; keep the
+# newest one only. Pushes to main still run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
-    name: Test
+    name: Test (Go ${{ matrix.go-version }})
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Oldest supported release, which proves the SDK still compiles for
+          # users on it. Keep in sync with the `go` directive in go.mod, the
+          # README and CONTRIBUTING.
+          - go-version: '1.26.x'
+          # Latest release, which is what most users build with. The checks
+          # that only need one Go version run here.
+          - go-version: '1.27.x'
+            primary: true
     steps:
     - name: Checkout code
       uses: actions/checkout@v6
-
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: ${{ env.GO_VERSION }}
-
+        go-version: ${{ matrix.go-version }}
     - name: Check go.mod and go.sum are tidy
+      if: matrix.primary
       run: |
         go mod tidy
         git diff --exit-code go.mod go.sum
-
     - name: Check formatting
+      if: matrix.primary
       run: |
         unformatted="$(gofmt -l .)"
         if [ -n "$unformatted" ]; then
@@ -39,82 +54,87 @@ jobs:
           echo "$unformatted"
           exit 1
         fi
-
     - name: Run go vet
       run: go vet ./...
-
     - name: Run tests
       run: go test ./... -race -coverprofile=coverage.out
-
     - name: Upload coverage to Codecov
+      if: matrix.primary
       uses: codecov/codecov-action@v5
       with:
         files: ./coverage.out
         flags: unittests
         token: ${{ secrets.CODECOV_TOKEN }}
         fail_ci_if_error: false
-
   lint:
     name: Lint
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
       uses: actions/checkout@v6
-
+    # Pinned to the oldest supported Go release on purpose: golangci-lint
+    # v2.15.0 ships its own type checker, which cannot parse the Go 1.27
+    # standard library (generic methods) and fails with typecheck errors.
+    # Raise this together with the golangci-lint version below.
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: ${{ env.GO_VERSION }}
-
+        go-version: '1.26.x'
+    # gosec runs as part of golangci-lint (see .golangci.yml), so there is no
+    # separate gosec step.
     - name: Run golangci-lint
       uses: golangci/golangci-lint-action@v8
       with:
         version: v2.15.0
-
   build:
     name: Build (${{ matrix.goos }}/${{ matrix.goarch }})
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        goos: [linux, darwin, windows]
-        goarch: [amd64, arm64]
+        # The SDK is a cgo-free library with no build tags and no
+        # platform-specific files, so cross-compiling every GOOS/GOARCH pair
+        # adds no signal. These two cover the Windows and ARM toolchain
+        # differences; linux/amd64 is already covered by the test job.
+        include:
+          - goos: windows
+            goarch: amd64
+          - goos: darwin
+            goarch: arm64
     steps:
     - name: Checkout code
       uses: actions/checkout@v6
-
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: ${{ env.GO_VERSION }}
-
-    # The SDK is a library without cgo, so cross-compiling every package is
-    # enough to catch platform-specific build errors.
+        go-version: '1.27.x'
     - name: Build all packages
       env:
         CGO_ENABLED: '0'
         GOOS: ${{ matrix.goos }}
         GOARCH: ${{ matrix.goarch }}
       run: go build ./...
-
   security:
     name: Security Scan
+    # govulncheck reports standard library advisories as soon as they are
+    # published, which is often days before the Go patch release that fixes
+    # them. Gating pull requests on it would turn unrelated contributions red,
+    # so it runs on pushes, on a schedule and on demand instead.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
       uses: actions/checkout@v6
-
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: ${{ env.GO_VERSION }}
-
-    - name: Run gosec
-      run: |
-        go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
-        gosec -quiet -exclude-generated ./...
-
-    - name: Dependency vulnerability check
+        go-version: '1.27.x'
+    # govulncheck has to be built by the same Go release it scans against: a
+    # binary built with an older Go cannot load standard library files guarded
+    # by a newer build tag.
+    - name: Run govulncheck
       run: |
         go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
         govulncheck ./...

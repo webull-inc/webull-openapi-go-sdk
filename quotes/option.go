@@ -56,7 +56,7 @@ func (s *Service) GetOptionBars(ctx context.Context, req OptionBarsRequest) ([]N
 		query["end_time"] = fmt.Sprintf("%d", req.EndTime)
 	}
 	var bars []NBar
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/options/bars/list", query, &bars)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/options/bars/list", query, &bars)
 	if err != nil {
 		return nil, err
 	}
@@ -89,7 +89,7 @@ func (s *Service) GetOptionSnapshots(ctx context.Context, req OptionSnapshotRequ
 		"category": string(req.Category),
 	}
 	var snapshots []Snapshot
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/options/snapshots/list", query, &snapshots)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/options/snapshots/list", query, &snapshots)
 	if err != nil {
 		return nil, err
 	}
@@ -126,7 +126,7 @@ func (s *Service) GetOptionTicks(ctx context.Context, req OptionTickRequest) (*T
 		query["count"] = fmt.Sprintf("%d", req.Count)
 	}
 	var tick Tick
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/options/ticks/list", query, &tick)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/options/ticks/list", query, &tick)
 	if err != nil {
 		return nil, err
 	}

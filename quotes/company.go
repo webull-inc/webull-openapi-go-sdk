@@ -36,7 +36,7 @@ func (s *Service) GetCompanyProfile(ctx context.Context, symbol string, category
 		"category": string(category),
 	}
 	var profile CompanyProfile
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/fundamentals/company-profiles/get", query, &profile)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/fundamentals/company-profiles/get", query, &profile)
 	if err != nil {
 		return nil, err
 	}

@@ -56,7 +56,7 @@ func (s *Service) GetCryptoBars(ctx context.Context, req CryptoBarsRequest) ([]N
 		query["end_time"] = fmt.Sprintf("%d", req.EndTime)
 	}
 	var bars []NBar
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/crypto/bars/list", query, &bars)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/crypto/bars/list", query, &bars)
 	if err != nil {
 		return nil, err
 	}
@@ -89,7 +89,7 @@ func (s *Service) GetCryptoSnapshots(ctx context.Context, req CryptoSnapshotRequ
 		"category": string(req.Category),
 	}
 	var snapshots []Snapshot
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/crypto/snapshots/list", query, &snapshots)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/crypto/snapshots/list", query, &snapshots)
 	if err != nil {
 		return nil, err
 	}

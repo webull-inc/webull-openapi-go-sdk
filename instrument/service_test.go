@@ -17,7 +17,7 @@ func newTestService(t *testing.T, region webull.Region, handler http.HandlerFunc
 	t.Cleanup(srv.Close)
 	c := webull.NewClient("key", "secret", region,
 		webull.WithHTTPClient(srv.Client()),
-		webull.WithEndpoint(webull.ModuleQuotes, strings.TrimPrefix(srv.URL, "https://")),
+		webull.WithEndpoint(webull.ModuleAPI, strings.TrimPrefix(srv.URL, "https://")),
 	)
 	return NewService(c)
 }

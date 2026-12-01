@@ -34,7 +34,7 @@ func (s *Service) GetFuturesProducts(ctx context.Context, req FuturesProductsReq
 		query["product_class_id"] = req.ProductClassID
 	}
 	var products []FuturesProduct
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/futures/product-codes/list", query, &products)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/futures/product-codes/list", query, &products)
 	if err != nil {
 		return nil, err
 	}
@@ -59,7 +59,7 @@ func (s *Service) GetFuturesProductClasses(ctx context.Context, category webull.
 		"category": string(category),
 	}
 	var classes []FuturesProductClass
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/futures/product-classes/list", query, &classes)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/futures/product-classes/list", query, &classes)
 	if err != nil {
 		return nil, err
 	}
