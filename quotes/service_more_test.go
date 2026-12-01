@@ -98,40 +98,6 @@ func TestGetCompanyProfile_Validation(t *testing.T) {
 	})
 }
 
-func TestCorpAction_Validation(t *testing.T) {
-	// Region support is documented only (the SDK does not enforce it);
-	// parameter validation still applies.
-	svc := newTestQuotesServiceRegion(t, webull.RegionJP, func(http.ResponseWriter, *http.Request) {
-		t.Error("request must not be sent without instrument ids")
-	})
-	var ve *webull.ValidationError
-	if _, err := svc.GetCorpAction(context.Background(), CorpActionRequest{EventTypes: "x"}); !errors.As(err, &ve) || ve.Field != "instrument_ids" {
-		t.Fatalf("error = %v, want ValidationError on instrument_ids", err)
-	}
-}
-
-func TestCorpAction_SendsPagination(t *testing.T) {
-	svc := newTestQuotesServiceRegion(t, webull.RegionJP, func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/instrument/corp-action" {
-			t.Errorf("path = %s", r.URL.Path)
-		}
-		q := r.URL.Query()
-		if q.Get("instrument_ids") != "1,2" || q.Get("event_types") != "301" || q.Get("page_number") != "2" || q.Get("page_size") != "50" {
-			t.Errorf("query = %s", r.URL.RawQuery)
-		}
-		respond(`[{"instrument_id":"1"}]`)(w, r)
-	})
-	actions, err := svc.GetCorpAction(context.Background(), CorpActionRequest{
-		InstrumentIDs: "1,2", EventTypes: "301", PageNumber: 2, PageSize: 50,
-	})
-	if err != nil {
-		t.Fatalf("GetCorpAction: %v", err)
-	}
-	if len(actions) != 1 {
-		t.Errorf("actions = %d, want 1", len(actions))
-	}
-}
-
 func TestWatchlistInstruments_Validation(t *testing.T) {
 	ctx := context.Background()
 	requireValidation(t, "watchlist_id", func(s *Service) error {

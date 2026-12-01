@@ -2,7 +2,7 @@
 //
 //   - bars, snapshots, depth quotes, ticks and footprints for stocks,
 //     cryptocurrencies, futures, options and event contracts;
-//   - stock NOII data, end-of-day bars and corporate actions;
+//   - stock NOII data;
 //   - fundamentals: company profile, analyst ratings and target prices,
 //     financial statements, funds, institutional and insider holdings, and
 //     earnings, dividend and economic calendars;

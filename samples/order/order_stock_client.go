@@ -1,5 +1,5 @@
 // Order demo — preview / place / batch / replace / cancel a limit order,
-// plus open orders, history, executions, and the trade calendar.
+// plus open orders, history and executions.
 //
 // WARNING: Place/Batch/Replace submit real orders; review before running
 // against a live account.
@@ -65,13 +65,6 @@ func main() {
 			return svc.ListOrderExecutions(ctx, order.OrderExecutionsRequest{AccountID: acctID})
 		})
 	}
-	run("GetTradeCalendar", func() (any, error) {
-		return svc.GetTradeCalendar(ctx, order.TradeCalendarRequest{
-			Market: "US",
-			Start:  "2026-01-01",
-			End:    "2026-01-30", // max 30 days per request
-		})
-	})
 
 	// Place a single small limit order (a long way below market to avoid
 	// accidental fills), then query, replace, and cancel it.
