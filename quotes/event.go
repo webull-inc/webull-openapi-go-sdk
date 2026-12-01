@@ -52,7 +52,7 @@ func (s *Service) GetEventSnapshots(ctx context.Context, req EventSnapshotReques
 		query["category"] = string(req.Category)
 	}
 	var snapshots []EventSnapshot
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/event-contracts/snapshots/list", query, &snapshots)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/event-contracts/snapshots/list", query, &snapshots)
 	if err != nil {
 		return nil, err
 	}
@@ -103,7 +103,7 @@ func (s *Service) GetEventDepth(ctx context.Context, req EventDepthRequest) (*Ev
 		query["depth"] = fmt.Sprintf("%d", req.Depth)
 	}
 	var depth EventDepth
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/event-contracts/depths/list", query, &depth)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/event-contracts/depths/list", query, &depth)
 	if err != nil {
 		return nil, err
 	}
@@ -156,7 +156,7 @@ func (s *Service) GetEventTicks(ctx context.Context, req EventTickRequest) (*Eve
 		query["count"] = fmt.Sprintf("%d", req.Count)
 	}
 	var tick EventTick
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/event-contracts/ticks/list", query, &tick)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/event-contracts/ticks/list", query, &tick)
 	if err != nil {
 		return nil, err
 	}
@@ -228,7 +228,7 @@ func (s *Service) GetEventBars(ctx context.Context, req EventBarsRequest) ([]Eve
 		query["end_time"] = fmt.Sprintf("%d", req.EndTime)
 	}
 	var bars []EventBars
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/event-contracts/bars/list", query, &bars)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/event-contracts/bars/list", query, &bars)
 	if err != nil {
 		return nil, err
 	}

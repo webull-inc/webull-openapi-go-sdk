@@ -141,7 +141,7 @@ func main() {
 		return resp, err
 	})
 
-	// Wait for an in-flight replace to settle before cancelling, and retry
+	// Wait for an in-flight replace to settle before canceling, and retry
 	// briefly on the transient "ongoing modification" rejection.
 	run("CancelOrder", func() (any, error) {
 		for i := 0; i < 6; i++ {

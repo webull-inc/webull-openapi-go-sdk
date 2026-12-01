@@ -64,7 +64,7 @@ func (s *Service) GetFuturesInstruments(ctx context.Context, req FuturesInstrume
 		query["status"] = req.Status
 	}
 	var instruments []FuturesInstrument
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/futures/contracts/list", query, &instruments)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/futures/contracts/list", query, &instruments)
 	if err != nil {
 		return nil, err
 	}

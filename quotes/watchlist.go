@@ -25,7 +25,7 @@ type WatchlistCreateResponse struct {
 // API: GET /market-data/watchlists/list
 func (s *Service) GetWatchlists(ctx context.Context) ([]Watchlist, error) {
 	var watchlists []Watchlist
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/watchlists/list", nil, &watchlists)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/watchlists/list", nil, &watchlists)
 	if err != nil {
 		return nil, err
 	}
@@ -46,7 +46,7 @@ func (s *Service) CreateWatchlist(ctx context.Context, req CreateWatchlistReques
 		return nil, &webull.ValidationError{Field: "name", Message: "required"}
 	}
 	var resp WatchlistCreateResponse
-	err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/watchlists/create", req, &resp)
+	err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/watchlists/create", req, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -68,7 +68,7 @@ func (s *Service) UpdateWatchlist(ctx context.Context, req UpdateWatchlistReques
 		return &webull.ValidationError{Field: "watchlist_id", Message: "required"}
 	}
 	var result *bool
-	if err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/watchlists/update", req, &result); err != nil {
+	if err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/watchlists/update", req, &result); err != nil {
 		return err
 	}
 	return checkApplied("/market-data/watchlists/update", result)
@@ -88,7 +88,7 @@ func (s *Service) DeleteWatchlist(ctx context.Context, watchlistID string) error
 	}
 	req := deleteWatchlistRequest{WatchlistID: watchlistID}
 	var result *bool
-	if err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/watchlists/delete", req, &result); err != nil {
+	if err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/watchlists/delete", req, &result); err != nil {
 		return err
 	}
 	return checkApplied("/market-data/watchlists/delete", result)

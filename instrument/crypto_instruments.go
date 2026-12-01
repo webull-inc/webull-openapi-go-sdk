@@ -51,7 +51,7 @@ func (s *Service) ListCryptoInstruments(ctx context.Context, req CryptoInstrumen
 	webull.ApplyPaginationKey(query, req.PaginationKey)
 
 	var resp webull.PaginatedResult[CryptoInstrumentDetail]
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/crypto/profiles/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/crypto/profiles/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}

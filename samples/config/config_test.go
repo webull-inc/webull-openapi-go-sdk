@@ -51,7 +51,7 @@ func TestWithEventsEndpoint_FallsBackToEnv(t *testing.T) {
 	if got := c2.Host(webull.ModuleEvents); got != "events.literal.test" {
 		t.Errorf("events host = %q, want the literal to win over .env", got)
 	}
-	// The legacy key optional_event_api_endpoint is still honoured.
+	// The legacy key optional_event_api_endpoint is still honored.
 	useEnv(t, map[string]string{"optional_event_api_endpoint": "events.legacy.test"})
 	if WithEventsEndpoint("<event_api_endpoint>") == nil {
 		t.Fatal("the legacy optional_event_api_endpoint key must still work")

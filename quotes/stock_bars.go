@@ -74,7 +74,7 @@ func (s *Service) GetStockBatchBars(ctx context.Context, req StockBatchBarsReque
 		body["end_time"] = req.EndTime
 	}
 	var resp BatchBarResponse
-	err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/stocks/bars/list", body, &resp)
+	err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/stocks/bars/list", body, &resp)
 	if err != nil {
 		return nil, err
 	}
@@ -124,7 +124,7 @@ func (s *Service) GetStockFootprint(ctx context.Context, req StockFootprintReque
 		query["trading_sessions"] = req.TradingSessions
 	}
 	var footprints []Footprint
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/stocks/footprints/list", query, &footprints)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/stocks/footprints/list", query, &footprints)
 	if err != nil {
 		return nil, err
 	}
@@ -162,7 +162,7 @@ func (s *Service) GetStockNoiiBars(ctx context.Context, req StockNoiiBarsRequest
 		"imbalance_action_type": req.ImbalanceActionType,
 	}
 	var bars []NoiiBar
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/stocks/noii-bars/list", query, &bars)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/stocks/noii-bars/list", query, &bars)
 	if err != nil {
 		return nil, err
 	}
@@ -200,7 +200,7 @@ func (s *Service) GetStockNoiiSnapshot(ctx context.Context, req StockNoiiSnapsho
 		"imbalance_action_type": req.ImbalanceActionType,
 	}
 	var snapshot NoiiSnapshot
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/stocks/noii-snapshots/list", query, &snapshot)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/stocks/noii-snapshots/list", query, &snapshot)
 	if err != nil {
 		return nil, err
 	}

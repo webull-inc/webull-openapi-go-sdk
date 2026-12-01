@@ -25,7 +25,7 @@ func (s *Service) CreatePost(ctx context.Context, req CreatePostRequest) (json.R
 		return nil, &webull.ValidationError{Field: "text", Message: "required"}
 	}
 	var resp json.RawMessage
-	if err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/communities/posts/create", req, &resp); err != nil {
+	if err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/communities/posts/create", req, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil
@@ -48,7 +48,7 @@ func (s *Service) CreateComment(ctx context.Context, req CreateCommentRequest) (
 		return nil, &webull.ValidationError{Field: "text", Message: "required"}
 	}
 	var resp json.RawMessage
-	if err := s.client.DoPost(ctx, webull.ModuleQuotes, "/market-data/communities/comments/create", req, &resp); err != nil {
+	if err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/communities/comments/create", req, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil
@@ -59,7 +59,7 @@ func (s *Service) CreateComment(ctx context.Context, req CreateCommentRequest) (
 // API: GET /market-data/communities/stock-rankings/list (v3)
 func (s *Service) ListHotStocks(ctx context.Context) (json.RawMessage, error) {
 	var resp json.RawMessage
-	if err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/communities/stock-rankings/list", nil, &resp); err != nil {
+	if err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/communities/stock-rankings/list", nil, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil
@@ -90,7 +90,7 @@ func (s *Service) ListPostsBySymbol(ctx context.Context, req PostsBySymbolReques
 	}
 	webull.ApplyPaginationKey(q, req.PaginationKey)
 	var resp json.RawMessage
-	if err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/communities/posts/symbols/list", q, &resp); err != nil {
+	if err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/communities/posts/symbols/list", q, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil
@@ -105,7 +105,7 @@ func (s *Service) GetPost(ctx context.Context, postID string) (json.RawMessage, 
 	}
 	q := map[string]string{"post_id": postID}
 	var resp json.RawMessage
-	if err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/communities/posts/get", q, &resp); err != nil {
+	if err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/communities/posts/get", q, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil
@@ -119,7 +119,7 @@ func (s *Service) ListMyPosts(ctx context.Context, paginationKey string) (json.R
 	q := map[string]string{}
 	webull.ApplyPaginationKey(q, paginationKey)
 	var resp json.RawMessage
-	if err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/communities/my-posts/list", q, &resp); err != nil {
+	if err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/communities/my-posts/list", q, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil

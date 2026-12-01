@@ -41,7 +41,7 @@ func (s *Service) GetStockSnapshots(ctx context.Context, req StockSnapshotReques
 		query["overnight_required"] = "true"
 	}
 	var snapshots []Snapshot
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/stocks/snapshots/list", query, &snapshots)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/stocks/snapshots/list", query, &snapshots)
 	if err != nil {
 		return nil, err
 	}
@@ -82,7 +82,7 @@ func (s *Service) GetStockQuotes(ctx context.Context, req StockQuotesRequest) (*
 		query["overnight_required"] = "true"
 	}
 	var quote Quote
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/stocks/depths/list", query, &quote)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/stocks/depths/list", query, &quote)
 	if err != nil {
 		return nil, err
 	}
@@ -123,7 +123,7 @@ func (s *Service) GetStockTicks(ctx context.Context, req StockTickRequest) (*Tic
 		query["trading_sessions"] = req.TradingSessions
 	}
 	var tick Tick
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/stocks/ticks/list", query, &tick)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/stocks/ticks/list", query, &tick)
 	if err != nil {
 		return nil, err
 	}

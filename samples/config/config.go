@@ -86,8 +86,8 @@ func WithEventsEndpoint(endpoint string) webull.Option {
 }
 
 // WithQuotesEndpoint returns a webull.Option overriding the quotes endpoint
-// (webull.ModuleQuotes): market data HTTP queries, instrument lookups and the
-// MQTT broker host. It is distinct from the trading API endpoint. endpoint
+// (webull.ModuleQuotes), i.e. the MQTT broker host. Market data HTTP queries
+// use the API endpoint set by NewClientWith. endpoint
 // wins when it is a real value; otherwise it falls back to the
 // optional_quotes_endpoint value from .env / environment. Returns nil when
 // neither is set.

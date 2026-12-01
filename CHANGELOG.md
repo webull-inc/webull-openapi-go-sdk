@@ -12,7 +12,7 @@ Initial release of the Webull OpenAPI Go SDK.
 ### Client and transport
 
 - HTTP client with automatic request signing (HMAC-SHA256, SHA256 body digest).
-- Multi-region support for all 12 regions (US, HK, JP, SG, TH, AU, MY, UK, BR, MX, ZA, EU) with built-in production endpoints; any other gateway can be set per module with `WithEndpoint`. Trading calls use `ModuleAPI`; market data HTTP queries, instrument lookups and the MQTT broker use `ModuleQuotes`; gRPC/SSE trade events use `ModuleEvents`.
+- Multi-region support for all 12 regions (US, HK, JP, SG, TH, AU, MY, UK, BR, MX, ZA, EU) with built-in production endpoints; any other gateway can be set per module with `WithEndpoint`. All HTTP API calls, including market data queries, use `ModuleAPI`; the MQTT broker uses `ModuleQuotes`; gRPC/SSE trade events use `ModuleEvents`.
 - 2FA token management: `Client.Init` loads, creates, verifies and persists the access token, and keeps a token set with `Client.SetToken` when 2FA is disabled. The token is not refreshed in the background; call `Init` again after it expires.
 - Retry mechanism with pluggable conditions and backoff (fixed, exponential, exponential + jitter):
   - Retries network errors (including client and transport timeouts), 429 and 5xx, and honors the `Retry-After` header (capped at 60s).
@@ -54,7 +54,7 @@ Initial release of the Webull OpenAPI Go SDK.
 - MQTT market data streaming: protobuf-decoded quotes, snapshots, ticks and event-contract data (`quote`, `snapshot`, `tick`, `event-quote`, `event-snapshot`, `event-tick`) plus JSON notices. The MQTT username/password are derived from the app key (callers supply only a session ID and an optional host). Reconnects automatically on a single supervisor goroutine, replays subscriptions, and reports unrecoverable failures through `WithMQTTOnError` (`ErrReconnectGaveUp`).
 - gRPC trade events: order status streaming with automatic reconnection, HTTP/2 keepalive to detect half-open connections, and a reconnect counter that resets once a stream is healthy. `authError` / `subscribeExpired` and unrecoverable gRPC status codes are not retried.
 - SSE trade events: a drop-in alternative to gRPC over an HTTP/2 event stream, with a read-timeout watchdog and the same reconnect semantics.
-- Samples keep the API, trade-event (gRPC/SSE) and quotes (market data HTTP and MQTT) hosts as separate settings (`optional_api_endpoint`, `optional_events_endpoint`, `optional_quotes_endpoint`), and MQTT streaming has its own runnable sample at `samples/data_streaming`.
+- Samples keep the API, trade-event (gRPC/SSE) and quotes (MQTT) hosts as separate settings (`optional_api_endpoint`, `optional_events_endpoint`, `optional_quotes_endpoint`), and MQTT streaming has its own runnable sample at `samples/data_streaming`.
 
 ### Watchlist APIs
 

@@ -30,16 +30,14 @@ const (
 // Per-sample credentials. Replace the placeholders to run
 // this sample standalone, or leave them to read the values from .env.
 const (
-	optionalAPIEndpoint    = "<api_endpoint>"    // used by Init (2FA token) and GetTradeInstrumentDetail
-	optionalQuotesEndpoint = "<quotes_endpoint>" // market data host; reads optional_quotes_endpoint from .env
-	yourAppKey             = "<your_app_key>"
-	yourAppSecret          = "<your_app_secret>"
-	regionID               = "<region_id>" // hk or us
+	optionalAPIEndpoint = "<api_endpoint>"
+	yourAppKey          = "<your_app_key>"
+	yourAppSecret       = "<your_app_secret>"
+	regionID            = "<region_id>" // hk or us
 )
 
 func main() {
-	c := samplecfg.NewClientWith(optionalAPIEndpoint, yourAppKey, yourAppSecret, regionID,
-		samplecfg.WithQuotesEndpoint(optionalQuotesEndpoint))
+	c := samplecfg.NewClientWith(optionalAPIEndpoint, yourAppKey, yourAppSecret, regionID)
 	ctx := context.Background()
 
 	if err := c.Init(ctx); err != nil {

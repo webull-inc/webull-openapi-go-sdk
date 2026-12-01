@@ -71,7 +71,7 @@ func (s *Service) GetCorpAction(ctx context.Context, req CorpActionRequest) ([]C
 	}
 
 	var actions []CorpAction
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/instrument/corp-action", query, &actions)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/instrument/corp-action", query, &actions)
 	if err != nil {
 		return nil, err
 	}

@@ -17,7 +17,7 @@ func newTestQuotesService(t *testing.T, handler http.HandlerFunc) *Service {
 	t.Cleanup(srv.Close)
 	c := webull.NewClient("key", "secret", webull.RegionUS,
 		webull.WithHTTPClient(srv.Client()),
-		webull.WithEndpoint(webull.ModuleQuotes, strings.TrimPrefix(srv.URL, "https://")),
+		webull.WithEndpoint(webull.ModuleAPI, strings.TrimPrefix(srv.URL, "https://")),
 	)
 	return NewService(c)
 }
@@ -102,7 +102,7 @@ func newTestQuotesServiceRegion(t *testing.T, region webull.Region, handler http
 	t.Cleanup(srv.Close)
 	c := webull.NewClient("key", "secret", region,
 		webull.WithHTTPClient(srv.Client()),
-		webull.WithEndpoint(webull.ModuleQuotes, strings.TrimPrefix(srv.URL, "https://")),
+		webull.WithEndpoint(webull.ModuleAPI, strings.TrimPrefix(srv.URL, "https://")),
 	)
 	return NewService(c)
 }

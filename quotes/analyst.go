@@ -34,7 +34,7 @@ func (s *Service) GetAnalystTargetPrice(ctx context.Context, symbol string, cate
 		"category": string(category),
 	}
 	var result AnalystTargetPrice
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/fundamentals/analysis/target-prices/get", query, &result)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/fundamentals/analysis/target-prices/get", query, &result)
 	if err != nil {
 		return nil, err
 	}
@@ -70,7 +70,7 @@ func (s *Service) GetAnalystRating(ctx context.Context, symbol string, category 
 		"category": string(category),
 	}
 	var result AnalystRating
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/fundamentals/analysis/ratings/get", query, &result)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/fundamentals/analysis/ratings/get", query, &result)
 	if err != nil {
 		return nil, err
 	}

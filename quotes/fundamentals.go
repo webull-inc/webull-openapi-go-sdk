@@ -14,7 +14,7 @@ import (
 
 func (s *Service) fundamentalsGet(ctx context.Context, path string, query map[string]string) (json.RawMessage, error) {
 	var resp json.RawMessage
-	if err := s.client.DoGet(ctx, webull.ModuleQuotes, path, query, &resp); err != nil {
+	if err := s.client.DoGet(ctx, webull.ModuleAPI, path, query, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil

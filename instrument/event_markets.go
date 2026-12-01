@@ -67,7 +67,7 @@ func (s *Service) ListEventInstruments(ctx context.Context, req EventMarketsRequ
 	webull.ApplyPaginationKey(query, req.PaginationKey)
 
 	var resp webull.PaginatedResult[EventMarket]
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/event-contracts/markets/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/event-contracts/markets/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}

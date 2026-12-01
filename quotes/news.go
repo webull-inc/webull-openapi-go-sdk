@@ -35,7 +35,7 @@ func (s *Service) GetNewsSearch(ctx context.Context, req NewsSearchRequest) (jso
 	}
 	webull.ApplyPaginationKey(q, req.PaginationKey)
 	var resp json.RawMessage
-	if err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/news/search/list", q, &resp); err != nil {
+	if err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/news/search/list", q, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil
@@ -50,7 +50,7 @@ func (s *Service) GetNewsDetail(ctx context.Context, newsID string) (json.RawMes
 	}
 	q := map[string]string{"news_id": newsID}
 	var resp json.RawMessage
-	if err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/news/detail/get", q, &resp); err != nil {
+	if err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/news/detail/get", q, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil
@@ -87,7 +87,7 @@ func (s *Service) GetStockNews(ctx context.Context, req StockNewsRequest) (json.
 	}
 	webull.ApplyPaginationKey(q, req.PaginationKey)
 	var resp json.RawMessage
-	if err := s.client.DoGet(ctx, webull.ModuleQuotes, "/market-data/news/stock-news/list", q, &resp); err != nil {
+	if err := s.client.DoGet(ctx, webull.ModuleAPI, "/market-data/news/stock-news/list", q, &resp); err != nil {
 		return nil, err
 	}
 	return resp, nil

@@ -97,7 +97,7 @@ func (s *Service) ListOptionContracts(ctx context.Context, req OptionContractsRe
 	webull.ApplyPaginationKey(query, req.PaginationKey)
 
 	var resp webull.PaginatedResult[OptionContract]
-	err := s.client.DoGet(ctx, webull.ModuleQuotes, "/trading/instruments/options/contracts/list", query, &resp)
+	err := s.client.DoGet(ctx, webull.ModuleAPI, "/trading/instruments/options/contracts/list", query, &resp)
 	if err != nil {
 		return nil, err
 	}
