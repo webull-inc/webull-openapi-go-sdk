@@ -148,6 +148,15 @@ func main() {
 			Count:    3,
 		})
 	})
+	run("GetStockBatchBars with AdjustType", func() (any, error) {
+		return quotesSvc.GetStockBatchBars(ctx, quotes.StockBatchBarsRequest{
+			Symbols:    stockSymbols,
+			Category:   stockCategory,
+			Timespan:   "D",
+			Count:      3,
+			AdjustType: "AFTER_ADJ", // NO_ADJ, PRE_ADJ or AFTER_ADJ
+		})
+	})
 	run("GetStockSnapshots", func() (any, error) {
 		return quotesSvc.GetStockSnapshots(ctx, quotes.StockSnapshotRequest{
 			Symbols:  usStock,

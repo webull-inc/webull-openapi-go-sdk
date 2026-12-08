@@ -587,6 +587,8 @@ batchBars, err := svc.GetStockBatchBars(ctx, quotes.StockBatchBarsRequest{
     Category: webull.CategoryUSStock,
     Timespan: "D1",
     Count:    10,
+    // Optional: NO_ADJ (no adjustment), PRE_ADJ (forward), AFTER_ADJ (backward)
+    AdjustType: "PRE_ADJ",
 })
 
 // Snapshots

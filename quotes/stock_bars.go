@@ -37,6 +37,10 @@ type StockBatchBarsRequest struct {
 	// (optional). Zero means not set.
 	StartTime int64
 	EndTime   int64
+	// AdjustType is the optional price adjustment type: NO_ADJ (no adjustment),
+	// PRE_ADJ (forward adjustment) or AFTER_ADJ (backward adjustment).
+	// Empty means not set.
+	AdjustType string
 }
 
 // GetStockBatchBars returns historical K-line bars for multiple stocks.
@@ -72,6 +76,9 @@ func (s *Service) GetStockBatchBars(ctx context.Context, req StockBatchBarsReque
 	}
 	if req.EndTime > 0 {
 		body["end_time"] = req.EndTime
+	}
+	if req.AdjustType != "" {
+		body["adjust_type"] = req.AdjustType
 	}
 	var resp BatchBarResponse
 	err := s.client.DoPost(ctx, webull.ModuleAPI, "/market-data/stocks/bars/list", body, &resp)
