@@ -127,10 +127,15 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v6
+    # check-latest skips the Go release preinstalled on the runner image, which
+    # can lag a new patch release by days, so standard library advisories clear
+    # as soon as the fixing patch is released. Dependency advisories still need
+    # a go.mod upgrade.
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
         go-version: '1.27.x'
+        check-latest: true
     # govulncheck has to be built by the same Go release it scans against: a
     # binary built with an older Go cannot load standard library files guarded
     # by a newer build tag.
