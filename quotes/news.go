@@ -26,6 +26,9 @@ func (s *Service) GetNewsSearch(ctx context.Context, req NewsSearchRequest) (jso
 	if req.Keyword == "" {
 		return nil, &webull.ValidationError{Field: "keyword", Message: "required"}
 	}
+	if err := validateDateRange(req.StartDate, req.EndDate, 0); err != nil {
+		return nil, err
+	}
 	q := map[string]string{"keyword": req.Keyword}
 	if req.StartDate != "" {
 		q["start_date"] = req.StartDate

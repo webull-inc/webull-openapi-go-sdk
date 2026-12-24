@@ -300,6 +300,9 @@ type UnusualActivitiesRequest struct {
 //
 // API: GET /market-data/screeners/unusual-activities/list (v3)
 func (s *Service) GetStockUnusualActivities(ctx context.Context, req UnusualActivitiesRequest) ([]UnusualActivity, error) {
+	if err := validateUnusualCount(req.Count); err != nil {
+		return nil, err
+	}
 	query := map[string]string{}
 	if req.Symbol != "" {
 		query["symbol"] = req.Symbol
