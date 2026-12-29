@@ -277,8 +277,8 @@ func (s *Service) GetInstitutionSearch(ctx context.Context, keyword, paginationK
 // API: GET /market-data/fundamentals/institutions/holdings/list (v3)
 // Use webull.NextPaginationKey on the returned body to get the next page's cursor.
 func (s *Service) GetInstitutionHoldings(ctx context.Context, cik, paginationKey string) (json.RawMessage, error) {
-	if cik == "" {
-		return nil, &webull.ValidationError{Field: "cik", Message: "required"}
+	if err := validateCik(cik); err != nil {
+		return nil, err
 	}
 	q := map[string]string{"cik": cik}
 	webull.ApplyPaginationKey(q, paginationKey)
@@ -291,8 +291,8 @@ func (s *Service) GetInstitutionHoldings(ctx context.Context, cik, paginationKey
 // API: GET /market-data/fundamentals/institutions/holding-changes/list (v3)
 // Use webull.NextPaginationKey on the returned body to get the next page's cursor.
 func (s *Service) GetInstitutionHoldingChanges(ctx context.Context, cik, position string, count int, paginationKey string) (json.RawMessage, error) {
-	if cik == "" {
-		return nil, &webull.ValidationError{Field: "cik", Message: "required"}
+	if err := validateCik(cik); err != nil {
+		return nil, err
 	}
 	q := map[string]string{"cik": cik}
 	if position != "" {
@@ -348,6 +348,9 @@ type EconomicCalendarsRequest struct {
 // API: GET /market-data/fundamentals/economic-calendars/list (v3)
 // Use webull.NextPaginationKey on the returned body to get the next page's cursor.
 func (s *Service) GetEconomicCalendars(ctx context.Context, req EconomicCalendarsRequest) (json.RawMessage, error) {
+	if err := validateDateRange(req.StartDate, req.EndDate, economicCalendarMaxDays); err != nil {
+		return nil, err
+	}
 	q := map[string]string{}
 	if req.Region != "" {
 		q["region"] = req.Region
